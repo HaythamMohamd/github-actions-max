@@ -311,35 +311,35 @@
 
 # # ============================= 12- Using activity types  ==========================================		
 
-name: Events demo 1
+# name: Events demo 1
 
-on: 
-  pull_request:
-    types:
-      - opened
-  workflow_dispatch:
+# on: 
+#   pull_request:
+#     types:
+#       - opened
+#   workflow_dispatch:
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Output event data 
-        run: echo "${{ toJSON(github.event) }}"
+# jobs:
+#   deploy:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Output event data 
+#         run: echo "${{ toJSON(github.event) }}"
       
-      - name: Get code
-        uses: actions/checkout@v3
+#       - name: Get code
+#         uses: actions/checkout@v3
 
-      - name: Install dependencies
-        run: npm ci
+#       - name: Install dependencies
+#         run: npm ci
 
-      - name: Test code
-        run: npm run test
+#       - name: Test code
+#         run: npm run test
 
-      - name: Build code
-        run: npm run build
+#       - name: Build code
+#         run: npm run build
 
-      - name: Deploy code
-        run: echo "Deploying..."
+#       - name: Deploy code
+#         run: echo "Deploying..."
 
         
 # # ============================= 13- Using filters  ==========================================		
@@ -356,6 +356,8 @@ jobs:
 #         - main
 #         - 'dev-*'
 #         - 'feat/**'
+#     # paths:
+#     #     - '.github/workflow/*'
 #     # paths-ignore:
 #     #     - '.github/workflow/*'
 
