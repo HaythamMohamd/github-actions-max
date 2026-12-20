@@ -19,36 +19,36 @@
 
 # ============================= 02- First workflow with multi line   ==========================================
 
-name: First Workflow
+# name: First Workflow
 
-on: push
-
-jobs:
-  first-job:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Print greeting
-        run: |
-          echo "Hello World!"
-          echo "Hello World 2"
-
-      - name: Print goodbye
-        run: echo "Done - bye!"
-
-# ============================= 03- React js app test on push  ==========================================
-
-# name: 03- React js app test on push 
 # on: push
+
 # jobs:
 #   first-job:
 #     runs-on: ubuntu-latest
 #     steps:
-#       - name: Get code 
-#         uses: actions/checkout@v4
-#       - name: Install dependecies 
-#         run: npm ci
-#       - name: Run tests
-#         run: npm test
+#       - name: Print greeting
+#         run: |
+#           echo "Hello World!"
+#           echo "Hello World 2"
+
+#       - name: Print goodbye
+#         run: echo "Done - bye!"
+
+# ============================= 03- React js app test on push  ==========================================
+
+name: 03- React js app test on push 
+on: push
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code 
+        uses: actions/checkout@v4
+      - name: Install dependecies 
+        run: npm ci
+      - name: Run tests
+        run: npm test
 
 # ============================= 04- broke tests   ==========================================
 # name: 04- broke tests    
