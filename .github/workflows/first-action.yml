@@ -235,7 +235,7 @@
 # # ============================= 08- Expressions and context object  ==========================================
 name: 08- Output info
 
-on:  workflow_dispatch
+on:  push
 
 jobs:
   info:
