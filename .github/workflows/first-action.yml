@@ -51,18 +51,18 @@
 #         run: npm test
 
 # ============================= 04- broke tests   ==========================================
-name: 04- broke tests    
-on: push
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Get code 
-        uses: actions/checkout@v4
-      - name: Install dependecies 
-        run: npm ci
-      - name: Run tests
-        run: npm test
+# name: 04- broke tests    
+# on: push
+# jobs:
+#   test:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Get code 
+#         uses: actions/checkout@v4
+#       - name: Install dependecies 
+#         run: npm ci
+#       - name: Run tests
+#         run: npm test
 
 # to broke test 
 
@@ -90,52 +90,52 @@ jobs:
 #   });
 # });
 
-# #============================= 05- deployment job   ==========================================
-# name: 05- deployment job    
+#============================= 05- deployment job   ==========================================
+name: 05- deployment job    
 
-# on: 
-#   push:
+on: 
+  push:
 
-# jobs:
-#   test:
-#     runs-on: ubuntu-latest
-#     steps:
-#       - name: Get code 
-#         uses: actions/checkout@v4
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code 
+        uses: actions/checkout@v4
 
-#       - name: Install NodeJS
-#         uses: actions/setup-node@v3
-#         with:
-#           node-version: 18
+      - name: Install NodeJS
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
 
-#       - name: Install dependencies 
-#         run: npm ci
+      - name: Install dependencies 
+        run: npm ci
 
-#       - name: Run tests
-#         run: npm test
+      - name: Run tests
+        run: npm test
 
-#   deploy:
-#     runs-on: ubuntu-latest
-#     steps:
-#       - name: Get code 
-#         uses: actions/checkout@v4
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code 
+        uses: actions/checkout@v4
 
-#       - name: Install NodeJS
-#         uses: actions/setup-node@v3
-#         with:
-#           node-version: 18
+      - name: Install NodeJS
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
 
-#       - name: Install dependencies 
-#         run: npm ci
+      - name: Install dependencies 
+        run: npm ci
 
-#       - name: Run tests
-#         run: npm test
+      - name: Run tests
+        run: npm test
 
-#       - name: Build project
-#         run: npm run build
+      - name: Build project
+        run: npm run build
 
-#       - name: Deploy
-#         run: echo "Deploying ... "
+      - name: Deploy
+        run: echo "Deploying ... "
 
 # # ============================= 06- test and deployment jobs  both of them will run sequence using need  ==========================================
 # name: 06- test and deployment jobs  both of them will run sequence using need
