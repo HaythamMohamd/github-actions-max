@@ -51,18 +51,18 @@
 #         run: npm test
 
 # ============================= 04- broke tests   ==========================================
-# name: 04- broke tests    
-# on: push
-# jobs:
-#   test:
-#     runs-on: ubuntu-latest
-#     steps:
-#       - name: Get code 
-#         uses: actions/checkout@v4
-#       - name: Install dependecies 
-#         run: npm ci
-#       - name: Run tests
-#         run: npm test
+name: 04- broke tests    
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code 
+        uses: actions/checkout@v4
+      - name: Install dependecies 
+        run: npm ci
+      - name: Run tests
+        run: npm test
 
 # to broke test 
 
