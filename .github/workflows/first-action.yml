@@ -233,37 +233,37 @@
 #         run: echo "Deploying ... "
 
 # # ============================= 08- Expressions and context object  ==========================================
-name: 08- Output info
+# name: 08- Output info
 
-on:  push
+# on:  push
 
-jobs:
-  info:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Output Github context
-        run: echo "${{ toJSON(github) }}"
+# jobs:
+#   info:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Output Github context
+#         run: echo "${{ toJSON(github) }}"
 
 
 #============================= 10- excersis 1  ==========================================
-# name: Deployment Exercise 1
-# on: push
-# jobs:
-#   deploy:
-#     runs-on: ubuntu-latest
-#     steps:
-#       - name: Get code
-#         uses: actions/checkout@v3
-#       - name: Install dependencies
-#         run: npm ci
-#       - name: Lint
-#         run: npm run lint
-#       - name: Test code
-#         run: npm run test
-#       - name: Build code
-#         run: npm run build
-#       - name: Deploy code
-#         run: echo "Deploying..."
+name: Deployment Exercise 1
+on: push
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v3
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Test code
+        run: npm run test
+      - name: Build code
+        run: npm run build
+      - name: Deploy code
+        run: echo "Deploying..."
 
 # name: Deployment Exercise 2
 # on: push
