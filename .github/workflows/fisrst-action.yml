@@ -1,15 +1,15 @@
 # ============================= 01- First workflow   ==========================================
 
-# name: First Workflow
-# on: workflow_dispatch
-# jobs:
-#   first-job:
-#     runs-on: ubuntu-latest
-#     steps:
-#       - name: Print greeting
-#         run: echo "Hello World!"
-#       - name: Print goodbye
-#         run: echo "Done - bye!"
+name: First Workflow
+on: workflow_dispatch
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print greeting
+        run: echo "Hello World!"
+      - name: Print goodbye
+        run: echo "Done - bye!"
 
 # ============================= 02- First workflow with multi line   ==========================================
 
@@ -2031,76 +2031,76 @@
 #       - name: Deploy
 #         run: echo "Deploying ... "
 
-# # ============================= 37- custome actions composite with inputs and output  ==========================================		
+# # # ============================= 37- custome actions composite with inputs and output  ==========================================		
 
-name: 37- custome actions composite with inputs and output
-on: push
+# name: 37- custome actions composite with inputs and output
+# on: push
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps: 
-      - name: Get code
-        uses: actions/checkout@v3
+# jobs:
+#   test:
+#     runs-on: ubuntu-latest
+#     steps: 
+#       - name: Get code
+#         uses: actions/checkout@v3
 
-      - name: Load and cache dependencies
-        id: cache-deps
-        uses: ./.github/actions/cached-deps
+#       - name: Load and cache dependencies
+#         id: cache-deps
+#         uses: ./.github/actions/cached-deps
 
-      - name: Output info about the cache is used or not
-        run: echo "Cache used? ${{ steps.cache-deps.outputs.used-cache }}"
+#       - name: Output info about the cache is used or not
+#         run: echo "Cache used? ${{ steps.cache-deps.outputs.used-cache }}"
 
-      - name: Test code
-        run: npm run test
+#       - name: Test code
+#         run: npm run test
 
-  build:
-    needs: test
-    runs-on: ubuntu-latest
-    outputs:
-      script-file: ${{ steps.publish.outputs.script-file }}
-    steps:
-      - name: Get code
-        uses: actions/checkout@v3
+#   build:
+#     needs: test
+#     runs-on: ubuntu-latest
+#     outputs:
+#       script-file: ${{ steps.publish.outputs.script-file }}
+#     steps:
+#       - name: Get code
+#         uses: actions/checkout@v3
 
-      - name: Load and cache dependencies
-        id: cache-deps
-        uses: ./.github/actions/cached-deps
-        with:
-          caching: false # if you need to disable cache
+#       - name: Load and cache dependencies
+#         id: cache-deps
+#         uses: ./.github/actions/cached-deps
+#         with:
+#           caching: false # if you need to disable cache
 
-      - name: Output info about the cache is used or not
-        run: echo "Cache used? ${{ steps.cache-deps.outputs.used-cache }}"
+#       - name: Output info about the cache is used or not
+#         run: echo "Cache used? ${{ steps.cache-deps.outputs.used-cache }}"
 
-      - name: Build Website
-        run: npm run build
+#       - name: Build Website
+#         run: npm run build
 
-      - name: Publish JS filename
-        id: publish
-        run: echo "script-file=$(find dist/assets/*.js -type f | head -n 1)" >> $GITHUB_OUTPUT
-        #run: find dist/assets/*.js -type f -execdir echo 'script-file{}' >> $GITHUB_OUTPUT ';'
-        #run: find dist/assets/*.js -type f -execdir echo '::set-output name=script-file::{}'  ';'
+#       - name: Publish JS filename
+#         id: publish
+#         run: echo "script-file=$(find dist/assets/*.js -type f | head -n 1)" >> $GITHUB_OUTPUT
+#         #run: find dist/assets/*.js -type f -execdir echo 'script-file{}' >> $GITHUB_OUTPUT ';'
+#         #run: find dist/assets/*.js -type f -execdir echo '::set-output name=script-file::{}'  ';'
 
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist-files
-          path: |
-            dist
-            package.json
+#       - name: Upload artifacts
+#         uses: actions/upload-artifact@v4
+#         with:
+#           name: dist-files
+#           path: |
+#             dist
+#             package.json
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: dist-files
-          path: dist
+#   deploy:
+#     needs: build
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Download artifact
+#         uses: actions/download-artifact@v4
+#         with:
+#           name: dist-files
+#           path: dist
 
-      - name: Output contents
-        run: ls
-      - name: Output filename
-        run: ls
-      - name: Deploy
-        run: echo "Deploying ... "
+#       - name: Output contents
+#         run: ls
+#       - name: Output filename
+#         run: ls
+#       - name: Deploy
+#         run: echo "Deploying ... "
