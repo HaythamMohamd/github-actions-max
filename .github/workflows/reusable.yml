@@ -1,6 +1,7 @@
 name: Reusable Deploy
-  jobs:
-    deploy:
+on: workflow_call
+jobs:
+  deploy:
     runs-on:  ubuntu-latest
     steps:
       - name: Output info
